@@ -107,7 +107,7 @@ export default function MobileNav() {
         aria-label="Quick navigation"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-navy/10 bg-white/90 shadow-[0_-6px_20px_-12px] shadow-navy/20 backdrop-blur lg:hidden"
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-5 pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto grid h-[calc(4rem+env(safe-area-inset-bottom))] max-w-lg grid-cols-5 pb-[env(safe-area-inset-bottom)]">
           {tabs.map((tab) => (
             <NavLink
               key={tab.to}

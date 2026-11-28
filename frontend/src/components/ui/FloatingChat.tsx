@@ -27,8 +27,7 @@ export default function FloatingChat() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       aria-label="Chat with Dira on WhatsApp (opens in a new tab)"
-      style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
-      className={`group fixed right-4 z-40 flex items-center gap-2 rounded-full bg-teal-dark px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-navy/25 transition duration-300 hover:bg-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal sm:right-6 ${
+      className={`group fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 rounded-full bg-teal-dark px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-navy/25 transition duration-300 hover:bg-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal sm:right-6 lg:bottom-[max(1.25rem,env(safe-area-inset-bottom))] ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
