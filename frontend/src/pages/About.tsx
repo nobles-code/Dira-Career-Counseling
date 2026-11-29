@@ -5,19 +5,17 @@ import CompassMark from '../components/ui/CompassMark';
 import Container from '../components/ui/Container';
 import Reveal from '../components/ui/Reveal';
 import SectionHeading from '../components/ui/SectionHeading';
+import AboutIntro from '../components/sections/AboutIntro';
+import { CoreValues, VisionMission, WhoWeServe } from '../components/sections/AboutPurpose';
 import {
-  about,
   founder,
   inclusion,
-  mission,
   partnerships,
   team,
-  values,
-  vision,
-  whoWeServe,
   whyDira,
 } from '../content/about';
 import { usePageMeta } from '../lib/usePageMeta';
+import { partnershipsCartoon, whyDiraCartoon } from '../content/imagery';
 
 const bodyText = 'text-lg leading-relaxed text-navy/85';
 
@@ -27,57 +25,28 @@ const Dot = () => (
 
 export default function About() {
   usePageMeta('About');
-  const [lead, ...story] = about.story;
-  const founderRole = founder.title.split(' | ')[0];
+  const [founderRole, ...founderFocus] = founder.title.split(' | ');
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-navy py-16 text-white md:py-24">
-        <Container>
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold motion-safe:animate-fade-up">
-            {about.eyebrow}
-          </p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight motion-safe:animate-fade-up [animation-delay:120ms] sm:text-5xl">
-            {about.heading}
-          </h1>
-          <p className="mt-4 font-serif text-xl text-gold/90 motion-safe:animate-fade-up [animation-delay:180ms]">
-            {about.tagline}
-          </p>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/85 motion-safe:animate-fade-up [animation-delay:240ms]">
-            {lead}
-          </p>
-        </Container>
-      </section>
-
-      {/* Story + name meaning */}
-      <section className="py-16 md:py-20">
-        <Container className="grid gap-12 lg:grid-cols-3">
-          <div className={`space-y-5 lg:col-span-2 ${bodyText}`}>
-            {story.map((paragraph) => (
-              <Reveal key={paragraph}>
-                <p>{paragraph}</p>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={150} className="self-start">
-            <aside className="rounded-2xl bg-mist p-8 text-center">
-              <CompassMark className="mx-auto h-28 w-28 text-navy/40" />
-              <p className="mt-4 font-serif text-5xl font-semibold">{about.nameMeaning.word}</p>
-              <p className="mt-2 text-sm font-medium uppercase tracking-widest text-teal-dark">
-                {about.nameMeaning.language} for “{about.nameMeaning.meaning}”
-              </p>
-            </aside>
-          </Reveal>
-        </Container>
-      </section>
+      <AboutIntro />
+      <VisionMission />
+      <CoreValues />
 
       {/* Why Dira exists */}
       <section className="bg-mist py-16 md:py-20">
         <Container className="grid gap-12 lg:grid-cols-5">
-          <Reveal className="lg:col-span-2">
-            <SectionHeading heading={whyDira.heading} />
-          </Reveal>
+          <div className="lg:sticky lg:top-28 lg:col-span-2 lg:self-start">
+            <Reveal>
+              <SectionHeading heading={whyDira.heading} />
+            </Reveal>
+            <Reveal delay={150}>
+              <div className="relative mx-auto mt-8 w-full max-w-md lg:max-w-none">
+                <span aria-hidden="true" className="absolute inset-3 rounded-full bg-gold/20" />
+                <img src={whyDiraCartoon} alt="" loading="lazy" className="relative h-auto w-full" />
+              </div>
+            </Reveal>
+          </div>
           <div className={`space-y-5 lg:col-span-3 ${bodyText}`}>
             {whyDira.body.map((paragraph) => (
               <Reveal key={paragraph}>
@@ -93,73 +62,21 @@ export default function About() {
               </Reveal>
             ))}
             <Reveal>
-              <div className="rounded-2xl bg-navy p-8 text-white">
-                <p className="text-sm font-semibold uppercase tracking-widest text-gold">
+              <div className="relative overflow-hidden rounded-2xl bg-navy p-8 text-white">
+                <span aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-10">
+                  <CompassMark className="h-44 w-44 text-white/10 motion-safe:animate-swing" />
+                </span>
+                <p className="relative text-sm font-semibold uppercase tracking-widest text-gold">
                   {whyDira.convictionLead}
                 </p>
-                <p className="mt-3 font-serif text-2xl leading-snug">{whyDira.conviction}</p>
+                <p className="relative mt-3 font-serif text-2xl leading-snug">{whyDira.conviction}</p>
               </div>
             </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Vision + Mission */}
-      <section className="py-16 md:py-20">
-        <Container className="grid gap-6 md:grid-cols-2">
-          {[vision, mission].map((item, index) => (
-            <Reveal key={item.heading} delay={index * 140} className="h-full">
-              <div className="h-full rounded-2xl border border-navy/10 border-t-4 border-t-gold bg-white p-8 shadow-sm transition motion-safe:hover:-translate-y-1 hover:shadow-lg">
-                <h2 className="text-2xl font-semibold">{item.heading}</h2>
-                <p className={`mt-4 ${bodyText}`}>{item.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </Container>
-      </section>
-
-      {/* Core values */}
-      <section className="bg-mist py-16 md:py-20">
-        <Container>
-          <Reveal>
-            <SectionHeading heading={values.heading} />
-          </Reveal>
-          <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {values.items.map((value, index) => (
-              <li key={value.title}>
-                <Reveal delay={index * 90} className="h-full">
-                  <div className="h-full rounded-2xl bg-white p-7 shadow-sm transition motion-safe:hover:-translate-y-1 hover:shadow-lg">
-                    <span className="block h-1 w-10 rounded-full bg-gold" />
-                    <h3 className="mt-5 text-xl font-semibold">{value.title}</h3>
-                    <p className="mt-3 leading-relaxed text-navy/80">{value.description}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* Who we serve */}
-      <section id="who-we-serve" className="py-16 md:py-20">
-        <Container>
-          <Reveal>
-            <SectionHeading heading={whoWeServe.heading} intro={whoWeServe.intro} />
-          </Reveal>
-          <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {whoWeServe.items.map((item, index) => (
-              <li key={item.label}>
-                <Reveal delay={index * 90} className="h-full">
-                  <div className="h-full rounded-2xl border border-navy/10 bg-white p-6 transition hover:border-teal hover:shadow-lg">
-                    <h3 className="text-lg font-semibold">{item.label}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-navy/80">{item.summary}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+    <WhoWeServe />
 
       {/* Inclusion */}
       <section id="inclusion" className="bg-mist py-16 md:py-20">
@@ -198,29 +115,41 @@ export default function About() {
 
       {/* Founder */}
       <section className="py-16 md:py-20">
-        <Container className="grid gap-12 lg:grid-cols-3">
-          <Reveal>
-            <div className="mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-none">
-              {founder.photo ? (
-                <img
-                  src={founder.photo}
-                  alt={`${founder.name}, ${founderRole}`}
-                  className="aspect-square w-full rounded-3xl object-cover object-top shadow-lg"
-                />
-              ) : (
-                <div className="flex aspect-square items-center justify-center rounded-3xl bg-navy font-serif text-9xl text-gold">
-                  {founder.name[0]}
-                </div>
-              )}
-            </div>
-          </Reveal>
-          <Reveal delay={120} className="lg:col-span-2">
-            <p className="text-sm font-semibold uppercase tracking-widest text-teal-dark">
-              {founder.eyebrow}
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">{founder.name}</h2>
-            <p className="mt-2 font-medium text-teal-dark">{founder.title}</p>
-            <ul className="mt-4 space-y-1 text-navy/85">
+<Container className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+            <Reveal>
+              <div className="relative">
+                <span aria-hidden="true" className="absolute -bottom-2 -right-2 h-full w-full rounded-3xl border-2 border-gold" />
+                <figure className="group relative aspect-[3/4] overflow-hidden rounded-3xl bg-navy shadow-xl sm:aspect-[4/5]">
+                  {founder.photo ? (
+                    <img
+                      src={founder.photo}
+                      alt={`${founder.name}, ${founderRole}`}
+                      className="h-full w-full object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center font-serif text-9xl text-gold">
+                      {founder.name[0]}
+                    </div>
+                  )}
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy/95 via-navy/70 to-transparent p-6 pt-28 text-white sm:p-8 sm:pt-32">
+                    <p className="text-sm font-semibold uppercase tracking-widest text-gold">{founder.eyebrow}</p>
+                    <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{founder.name}</h2>
+                    <p className="mt-1 font-medium text-white/90">{founderRole}</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {founderFocus.map((focus) => (
+                        <li key={focus} className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm">
+                          {focus}
+                        </li>
+                      ))}
+                    </ul>
+                  </figcaption>
+                </figure>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal delay={120} className="lg:col-span-7">
+            <ul className="space-y-1 text-navy/85">
               {founder.credentials.map((credential) => (
                 <li key={credential} className="flex items-start gap-2">
                   <Dot />
@@ -253,9 +182,17 @@ export default function About() {
       {/* Partnerships */}
       <section className="bg-mist py-16 md:py-20">
         <Container className="grid gap-10 lg:grid-cols-5">
-          <Reveal className="lg:col-span-2">
-            <SectionHeading heading={partnerships.heading} />
-          </Reveal>
+<div className="lg:sticky lg:top-28 lg:col-span-2 lg:self-start">
+            <Reveal>
+              <SectionHeading heading={partnerships.heading} />
+            </Reveal>
+            <Reveal delay={150}>
+              <div className="relative mx-auto mt-8 w-full max-w-md lg:max-w-none">
+                <span aria-hidden="true" className="absolute inset-3 rounded-full bg-teal/15" />
+                <img src={partnershipsCartoon} alt="" loading="lazy" className="relative h-auto w-full" />
+              </div>
+            </Reveal>
+          </div>
           <div className={`space-y-5 lg:col-span-3 ${bodyText}`}>
             {partnerships.body.map((paragraph) => (
               <Reveal key={paragraph}>

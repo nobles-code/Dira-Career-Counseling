@@ -1,40 +1,80 @@
 frontend
 ├── public
-│   └── favicon-96x96.png.png
+│   ├── favicon-96.jpg
+│   ├── favicon-96x96.png
+│   └── og-image.jpg
 ├── src
 │   ├── assets
+│   │   ├── 4th-outside.avif
+│   │   ├── audience-1.jpg
+│   │   ├── audience-2.jpg
+│   │   ├── audience-3.jpg
+│   │   ├── audience-4.jpg
+│   │   ├── counselling-first-session.webp
 │   │   ├── dira-mark.webp
 │   │   ├── hero-1600.jpg
 │   │   ├── hero-1600.png
 │   │   ├── hero-16000.png
-│   │   └── hero-800.png
+│   │   ├── hero-800.png
+│   │   ├── hero-session-1-outdoor.jpg
+│   │   ├── hero-session-2-hotel.jpg
+│   │   ├── hero-session-3-venue.png
+│   │   ├── howitworks-1.jpg
+│   │   ├── howitworks-2.jpg
+│   │   ├── howitworks-3.jpg
+│   │   ├── images.jpg
+│   │   ├── imagesss - Copy.jpg
+│   │   ├── just-words-wilson-where-it-fits-in-a-structured-literacy-plan-382355-1080x675.webp
+│   │   ├── njeri_gathimba.jpg
+│   │   ├── workshop-growth.png
+│   │   ├── workshop-guidance.png
+│   │   └── workshop-partners.png
 │   ├── components
 │   │   ├── layout
 │   │   │   ├── Footer.tsx
 │   │   │   ├── Header.tsx
 │   │   │   ├── Layout.tsx
+│   │   │   ├── MobileNav.tsx
 │   │   │   ├── ScrollManager.tsx
 │   │   │   └── Wordmark.tsx
 │   │   ├── sections
 │   │   │   ├── ApproachTeaser.tsx
 │   │   │   ├── AudienceGrid.tsx
 │   │   │   ├── CtaBand.tsx
+│   │   │   ├── Faq.tsx
 │   │   │   ├── Hero.tsx
+│   │   │   ├── HowItWorks.tsx
+│   │   │   ├── ImageFeature.tsx
 │   │   │   └── InclusionBand.tsx
 │   │   └── ui
 │   │       ├── ButtonLink.tsx
 │   │       ├── CompassMark.tsx
 │   │       ├── Container.tsx
-│   │       └── SectionHeading.tsx
+│   │       ├── FloatingChat.tsx
+│   │       ├── HeroSlideshow.tsx
+│   │       ├── Icon.tsx
+│   │       ├── Reveal.tsx
+│   │       ├── ScrollProgress.tsx
+│   │       ├── SectionHeading.tsx
+│   │       └── SlideDots.tsx
 │   ├── content
 │   │   ├── about.ts
 │   │   ├── approach.ts
+│   │   ├── approachQuotes.ts
+│   │   ├── audienceImages.ts
 │   │   ├── contact.ts
+│   │   ├── extras.ts
+│   │   ├── heroSlides.ts
 │   │   ├── home.ts
+│   │   ├── howItWorksImages.ts
+│   │   ├── imagery.ts
 │   │   ├── partner.ts
 │   │   ├── services.ts
 │   │   └── site.ts
 │   ├── hooks
+│   │   ├── useMarquee.ts
+│   │   ├── useReveal.ts
+│   │   └── useSlideshow.ts
 │   ├── lib
 │   │   ├── contact.ts
 │   │   └── usePageMeta.ts
@@ -52,12 +92,13 @@ frontend
 │   ├── index.css
 │   └── main.tsx
 ├── README.md
+├── cloc.txt
 ├── eslint.config.js
 ├── index.html
 ├── package-lock.json
 ├── package.json
-├── tree.txt
 ├── tsconfig.app.json
 ├── tsconfig.json
 ├── tsconfig.node.json
-└── vite.config.ts
+├── vite.config.ts
+└── wrangler.jsonc

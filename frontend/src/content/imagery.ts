@@ -3,6 +3,14 @@ import type { ImageFeatureContent } from '../types/content';
 import workshopGrowth from '../assets/workshop-growth.png';
 import workshopGuidance from '../assets/workshop-guidance.png';
 import workshopPartners from '../assets/workshop-partners.png';
+//About page hero background: landscape photo of the founder, face in the right half
+import aboutHero from '../assets/about-hero.png';
+// About, "Why Dira exists": cartoon character gesturing the question "why?" (transparent PNG, roughly square)
+import whyDiraCartoon from '../assets/why-dira-cartoon.jpg';
+// About, "Building Partnerships": cartoon of people joining hands or shaking hands (transparent PNG, roughly square)
+import partnershipsCartoon from '../assets/partnerships-cartoon.png';
+
+export { aboutHero, whyDiraCartoon, partnershipsCartoon };
 
 export const featureImages: Record<'services' | 'approach' | 'partner', ImageFeatureContent> = {
   services: {

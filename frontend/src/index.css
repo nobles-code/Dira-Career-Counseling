@@ -26,6 +26,9 @@
   --animate-sheet-up: sheet-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade-in: fade-in 0.25s ease-out both;
   --animate-story-fill: story-fill 6s linear both;
+  --animate-swing: swing 7s ease-in-out infinite;
+  --animate-dance: dance 2.6s ease-in-out infinite;
+  --animate-settle: settle 9s ease-out both;
 }
 
 @keyframes fade-up {
@@ -104,6 +107,24 @@
     transform: translateY(300%);
   }
 }
+
+@keyframes swing {
+    0%, 100% { transform: rotate(0deg); }
+    10% { transform: rotate(35deg); }
+    25% { transform: rotate(-22deg); }
+    40% { transform: rotate(12deg); }
+    55% { transform: rotate(-6deg); }
+    70% { transform: rotate(2deg); }
+  }
+  @keyframes dance {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(-6deg); }
+    75% { transform: translateY(0) rotate(5deg); }
+  }
+  @keyframes settle {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
 
 
 @keyframes kenburns {

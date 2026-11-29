@@ -2,6 +2,7 @@
 import type { AudienceSegment, TeamMember, Value } from '../types/content';
 import njeriPhoto from '../assets/njeri_gathimba.jpg';
 
+
 export const about = {
   eyebrow: 'About Dira',
   heading: 'Guiding people towards a future of possibilities',
