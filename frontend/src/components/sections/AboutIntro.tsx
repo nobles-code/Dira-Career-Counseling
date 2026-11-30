@@ -1,7 +1,7 @@
 // src/components/sections/AboutIntro.tsx
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { about } from '../../content/about';
-import { aboutHero } from '../../content/imagery';
+import { aboutHero, aboutHeroMobile } from '../../content/imagery';
 import CompassMark from '../ui/CompassMark';
 import Container from '../ui/Container';
 import Reveal from '../ui/Reveal';
@@ -104,19 +104,26 @@ export default function AboutIntro() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[30rem] items-center bg-navy py-16 text-white md:min-h-[36rem] md:py-24">
+      <section className="relative isolate flex min-h-[42rem] bg-navy py-12 text-white md:min-h-[36rem] md:items-center md:py-24">
         {/* The photo layer is taller than the hero (see BLEED); the story section sits above it at z-10. */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 overflow-hidden" style={{ bottom: `-${BLEED}` }}>
-          <img src={aboutHero} alt="" className="h-full w-full object-cover object-[70%_20%] motion-safe:animate-settle" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 overflow-hidden bg-navy" style={{ bottom: `-${BLEED}` }}>
+           <picture className="block h-[44rem] w-full md:h-full">
+            <source media="(max-width: 767px)" srcSet={aboutHeroMobile} />
+            <img
+                src={aboutHero}
+                alt=""
+                className="h-full w-full object-contain object-[50%_5rem] [mask-image:linear-gradient(to_bottom,transparent,#000_8%,#000_82%,transparent)] md:object-cover md:object-[70%_20%] md:[mask-image:none] md:motion-safe:animate-settle"
+            />
+          </picture>
 {/* One continuous navy tint that eases to white deep in the story section, so there is no seam at the hero edge */}
           <div className="absolute inset-0" style={{ backgroundImage: tint }} />
           {/* Extra darkening behind the hero text, faded out smoothly across the hero edge */}
           <div
-            className="absolute inset-0 bg-navy/25 lg:bg-transparent lg:bg-linear-to-r lg:from-navy/80 lg:via-navy/45 lg:to-transparent"
+            className="absolute inset-0 bg-linear-to-b from-navy/70 via-navy/5 to-navy/70 md:bg-none md:bg-navy/25 lg:bg-transparent lg:bg-linear-to-r lg:from-navy/80 lg:via-navy/45 lg:to-transparent"
             style={{ maskImage: textShade, WebkitMaskImage: textShade }}
           />
         </div>
-        <Container>
+        <Container className="flex w-full flex-col md:block">
           <p className="text-sm font-semibold uppercase tracking-widest text-gold motion-safe:animate-fade-up">
             {about.eyebrow}
           </p>
@@ -130,7 +137,7 @@ export default function AboutIntro() {
               </span>
             ))}
           </p>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 motion-safe:animate-fade-up [animation-delay:700ms]">
+          <p className="mt-auto max-w-2xl pt-6 text-lg leading-relaxed text-white/85 motion-safe:animate-fade-up [animation-delay:700ms] md:mt-6 md:pt-0">
             {lead}
           </p>
         </Container>

@@ -9,8 +9,10 @@ import aboutHero from '../assets/about-hero-1.png';
 import whyDiraCartoon from '../assets/why-dira-cartoon.jpg';
 // About, "Building Partnerships": cartoon of people joining hands or shaking hands (transparent PNG, roughly square)
 import partnershipsCartoon from '../assets/partnerships-cartoon.png';
+// About hero background on phones (under 768px): portrait or squarer crop, face centred
+import aboutHeroMobile from '../assets/about-hero-mobile-1.png';
 
-export { aboutHero, whyDiraCartoon, partnershipsCartoon };
+export { aboutHero, aboutHeroMobile, whyDiraCartoon, partnershipsCartoon };
 
 export const featureImages: Record<'services' | 'approach' | 'partner', ImageFeatureContent> = {
   services: {
