@@ -27,6 +27,11 @@
   --animate-fade-in: fade-in 0.25s ease-out both;
   --animate-story-fill: story-fill 6s linear both;
   --animate-swing: swing 7s ease-in-out infinite;
+  --animate-fade-slow: fade-slow 1.4s ease-out both;
+  @keyframes fade-slow {
+    from { opacity: 0; transform: translateY(-0.75rem); }
+    to { opacity: 1; transform: none; }
+  }
   --animate-dance: dance 2.6s ease-in-out infinite;
   --animate-settle: settle 9s ease-out both;
 }

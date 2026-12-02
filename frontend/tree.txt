@@ -6,6 +6,22 @@ frontend
 ├── src
 │   ├── assets
 │   │   ├── 4th-outside.avif
+│   │   ├── Confident Office Portrait with Greenery-2.png
+│   │   ├── Confident Office Portrait with Greenery.png
+│   │   ├── Elegant Corporate Portrait with Plants-1.png
+│   │   ├── Polished Office Portrait with Greenery.png
+│   │   ├── Warm Professional Office Portrait.png
+│   │   ├── Warm Professional Portrait with Greenery(1).png
+│   │   ├── Warm Professional Portrait with Greenery.png
+│   │   ├── about-hero-1.png
+│   │   ├── about-hero-2.png
+│   │   ├── about-hero-3.png
+│   │   ├── about-hero-4.png
+│   │   ├── about-hero-6.jpg
+│   │   ├── about-hero-mobile-1.png
+│   │   ├── about-hero-mobile.png
+│   │   ├── about-hero.png
+│   │   ├── antique-vintage-brass-compass-cartoon-person-character-mascot-red-question-mark-sign-3d-rendering-295323887.webp
 │   │   ├── audience-1.jpg
 │   │   ├── audience-2.jpg
 │   │   ├── audience-3.jpg
@@ -22,10 +38,16 @@ frontend
 │   │   ├── howitworks-1.jpg
 │   │   ├── howitworks-2.jpg
 │   │   ├── howitworks-3.jpg
+│   │   ├── iloveimg-compressed(3).zip
 │   │   ├── images.jpg
 │   │   ├── imagesss - Copy.jpg
+│   │   ├── img-u7533246598087834220-1-without-changing-anywhere-else-of-this-photo-i-wan.jpg
 │   │   ├── just-words-wilson-where-it-fits-in-a-structured-literacy-plan-382355-1080x675.webp
 │   │   ├── njeri_gathimba.jpg
+│   │   ├── partnerships-cartoon.jpg
+│   │   ├── partnerships-cartoon.png
+│   │   ├── partnerships-cartoon.webp
+│   │   ├── why-dira-cartoon.jpg
 │   │   ├── workshop-growth.png
 │   │   ├── workshop-guidance.png
 │   │   └── workshop-partners.png
@@ -38,6 +60,8 @@ frontend
 │   │   │   ├── ScrollManager.tsx
 │   │   │   └── Wordmark.tsx
 │   │   ├── sections
+│   │   │   ├── AboutIntro.tsx
+│   │   │   ├── AboutPurpose.tsx
 │   │   │   ├── ApproachTeaser.tsx
 │   │   │   ├── AudienceGrid.tsx
 │   │   │   ├── CtaBand.tsx
@@ -56,7 +80,8 @@ frontend
 │   │       ├── Reveal.tsx
 │   │       ├── ScrollProgress.tsx
 │   │       ├── SectionHeading.tsx
-│   │       └── SlideDots.tsx
+│   │       ├── SlideDots.tsx
+│   │       └── Typewriter.tsx
 │   ├── content
 │   │   ├── about.ts
 │   │   ├── approach.ts
