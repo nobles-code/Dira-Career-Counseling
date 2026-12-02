@@ -1,26 +1,24 @@
 // src/pages/Partner.tsx
-import { Link } from 'react-router-dom';
+import ImageFeature from '../components/sections/ImageFeature';
+import PartnerCircle from '../components/sections/PartnerCircle';
+import PartnerPledge, { PartnerClosing } from '../components/sections/PartnerPledge';
 import ButtonLink from '../components/ui/ButtonLink';
+import CompassMark from '../components/ui/CompassMark';
 import Container from '../components/ui/Container';
-import { partner } from '../content/partner';
+import { featureImages } from '../content/imagery';
+import { partner, partnerEnquiry } from '../content/partner';
 import { contact } from '../content/site';
 import { whatsappUrl } from '../lib/contact';
 import { usePageMeta } from '../lib/usePageMeta';
-import ImageFeature from '../components/sections/ImageFeature';
-import { featureImages } from '../content/imagery';
-import Reveal from '../components/ui/Reveal';
 
+// Same slow top-to-bottom fade as the Services and Contact heroes: each line starts 600ms after the one above.
+const fade = (line: number) => ({ animationDelay: `${line * 600}ms` });
 
-const enquiry = (partnerType?: string) =>
-  partnerType
-    ? `Hello Dira, I would like to explore a partnership.\nPartner type: ${partnerType}\nOrganisation:`
-    : 'Hello Dira, I would like to explore a partnership.';
-
-const card = 'flex h-full flex-col rounded-2xl border border-navy/10 bg-white p-6';
-const interactive =
-  'transition motion-safe:hover:-translate-y-1 hover:border-teal hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal';
-const textLink =
-  'rounded text-sm font-semibold text-teal-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal';
+// Six dots on the hero's orbit ring (viewBox 0-100, radius 44).
+const ORBIT = Array.from({ length: 6 }, (_, i) => {
+  const angle = (i * 60 * Math.PI) / 180;
+  return { x: 50 + 44 * Math.cos(angle), y: 50 + 44 * Math.sin(angle) };
+});
 
 export default function Partner() {
   usePageMeta(
@@ -28,88 +26,58 @@ export default function Partner() {
     'Partner with Dira Careers & Counselling to widen access to career guidance, mentorship and opportunity.',
   );
 
-  const whatsapp = contact.whatsapp;
-  const chat = whatsapp ? whatsappUrl(whatsapp, enquiry()) : null;
+  const chat = contact.whatsapp ? whatsappUrl(contact.whatsapp, partnerEnquiry()) : null;
 
   return (
     <>
-      <section className="bg-navy text-white">
-        <Container className="py-16 md:py-24">
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold motion-safe:animate-fade-up">{partner.eyebrow}</p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight motion-safe:animate-fade-up [animation-delay:120ms] sm:text-5xl">
+      <section className="relative isolate overflow-hidden bg-linear-to-br from-navy via-navy to-teal-dark/70 py-20 text-white md:py-28">
+        {/* Six partners orbiting a compass: the idea of the page before a word is read */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-28 top-1/2 -z-10 h-[30rem] w-[30rem] -translate-y-1/2 md:right-6"
+        >
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute inset-0 h-full w-full text-white/25 motion-safe:animate-spin [animation-duration:80s]"
+          >
+            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="0.3" strokeDasharray="0.6 2" strokeLinecap="round" />
+            <circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" strokeWidth="0.3" strokeDasharray="0.6 2.4" strokeLinecap="round" />
+            {ORBIT.map((p, i) => (
+              <circle key={i} cx={p.x} cy={p.y} r="1.8" className={i % 2 ? 'fill-teal' : 'fill-gold'} />
+            ))}
+          </svg>
+          <CompassMark className="absolute inset-[32%] text-white/10 motion-safe:animate-swing" />
+        </div>
 
+        <Container>
+          <p
+            className="text-sm font-semibold uppercase tracking-widest text-gold motion-safe:animate-fade-slow"
+            style={fade(0)}
+          >
+            {partner.eyebrow}
+          </p>
+          <h1
+            className="mt-5 max-w-3xl text-4xl font-semibold leading-tight motion-safe:animate-fade-slow sm:text-5xl"
+            style={fade(1)}
+          >
             {partner.heading}
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/85 motion-safe:animate-fade-up [animation-delay:240ms]">
+          <p
+            className="mt-6 max-w-3xl text-lg leading-relaxed text-white/85 motion-safe:animate-fade-slow"
+            style={fade(2)}
+          >
             {partner.intro}
           </p>
+          <div className="mt-8 motion-safe:animate-fade-slow" style={fade(3)}>
+            <ButtonLink to={chat ?? '/contact'}>Start a partnership conversation</ButtonLink>
+          </div>
         </Container>
       </section>
 
       <ImageFeature {...featureImages.partner} />
-      <Container as="section" className="py-14 md:py-20">
-        <h2 className="text-3xl font-semibold">Who We Partner With</h2>
-        {whatsapp && (
-          <p className="mt-3 max-w-2xl text-navy/80">
-            Choose the option that fits you best and WhatsApp opens with a message ready to send.
-          </p>
-        )}
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {partner.partnerTypes.map((partnerType) => (
-            <li key={partnerType}>
-              {whatsapp ? (
-                <a
-                  href={whatsappUrl(whatsapp, enquiry(partnerType))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group ${card} ${interactive}`}
-                >
-                  <span className="h-1 w-10 rounded-full bg-gold" />
-                  <h3 className="mt-5 flex-1 text-lg font-semibold">{partnerType}</h3>
-                  <span className="mt-6 text-sm font-semibold text-teal-dark group-hover:underline">
-                    Start a conversation →
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </span>
-                </a>
-              ) : (
-                <div className={card}>
-                  <span className="h-1 w-10 rounded-full bg-gold" />
-                  <h3 className="mt-5 text-lg font-semibold">{partnerType}</h3>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Container>
-
-      <section className="bg-mist">
-        <Container className="py-14 md:py-20">
-          <p className="max-w-3xl text-lg leading-relaxed text-navy/85">{partner.body}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <ButtonLink to={chat ?? '/contact'}>Start a partnership conversation</ButtonLink>
-            {chat && (
-              <ButtonLink to="/contact" variant="secondary">
-                Other ways to reach us
-              </ButtonLink>
-            )}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            <Link to="/services" className={textLink}>
-              Explore our services
-            </Link>
-            <Link to="/about#inclusion" className={textLink}>
-              Our commitment to inclusion
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      <Container as="section" className="py-16 text-center md:py-20">
-        <span className="mx-auto block h-1 w-12 rounded-full bg-gold" />
-        <Reveal delay={100}>
-          <p className="mx-auto mt-6 max-w-3xl font-serif text-2xl leading-relaxed">{partner.closingLine}</p>
-        </Reveal>
-      </Container>
+      <PartnerCircle />
+      <PartnerPledge chat={chat} />
+      <PartnerClosing />
     </>
   );
 }

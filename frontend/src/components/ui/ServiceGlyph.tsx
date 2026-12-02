@@ -2,7 +2,7 @@
 import type { ServiceId } from '../../types/content';
 
 // Each glyph is a few open strokes; they draw themselves one after another when `drawn` turns true.
-const GLYPHS: Record<ServiceId, string[]> = {
+export const GLYPHS: Record<ServiceId, string[]> = {
   // Signpost
   'career-guidance': ['M32 58V8', 'M32 14H48L55 21L48 28H32', 'M32 34H16L9 41L16 48H32'],
   // Speech bubble holding a heart
@@ -32,13 +32,14 @@ const GLYPHS: Record<ServiceId, string[]> = {
   ],
 };
 
-interface ServiceGlyphProps {
-  id: ServiceId;
+interface GlyphStrokesProps {
+  paths: string[];
   drawn: boolean;
   className?: string;
 }
 
-export default function ServiceGlyph({ id, drawn, className }: ServiceGlyphProps) {
+// Draws any set of 64x64 strokes line by line when `drawn` turns true.
+export function GlyphStrokes({ paths, drawn, className }: GlyphStrokesProps) {
   return (
     <svg
       viewBox="0 0 64 64"
@@ -50,7 +51,7 @@ export default function ServiceGlyph({ id, drawn, className }: ServiceGlyphProps
       aria-hidden="true"
       className={className}
     >
-      {GLYPHS[id].map((d, i) => (
+      {paths.map((d, i) => (
         <path
           key={d}
           d={d}
@@ -62,4 +63,14 @@ export default function ServiceGlyph({ id, drawn, className }: ServiceGlyphProps
       ))}
     </svg>
   );
+}
+
+interface ServiceGlyphProps {
+  id: ServiceId;
+  drawn: boolean;
+  className?: string;
+}
+
+export default function ServiceGlyph({ id, drawn, className }: ServiceGlyphProps) {
+  return <GlyphStrokes paths={GLYPHS[id]} drawn={drawn} className={className} />;
 }
