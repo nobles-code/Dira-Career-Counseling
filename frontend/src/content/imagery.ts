@@ -17,6 +17,12 @@ import whyDiraCartoon from '../assets/why-dira-cartoon.jpg';
 import partnershipsCartoon from '../assets/partnerships-cartoon.png';
 // About hero background on phones (under 768px): portrait or squarer crop, face centred
 import aboutHeroMobile from '../assets/about-hero-mobile-1.png';
+// Approach hero background (placeholder from existing assets): landscape, subject on the right because the text sits on the left
+import approachHero from '../assets/howitworks-2.jpg';
+
+// `position` is the CSS object-position, the same idea as the Services hero.
+export const approachHeroImage = { src: approachHero, position: '70% 30%' };
+
 
 // Services hero: one background per slide, keyed by the slide's service id ('intro' is the first slide).
 // `position` is the CSS object-position; keep the subject on the right, away from the text on the left.

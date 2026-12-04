@@ -13,20 +13,29 @@ export default function ImageFeature({
   points,
   reverse = false,
   tone = 'white',
-}: ImageFeatureContent) {
+framed = false,
+}: ImageFeatureContent & { framed?: boolean }) {
   return (
     <section className={tone === 'mist' ? 'bg-mist' : ''}>
       <Container className="grid items-center gap-12 py-20 lg:grid-cols-2">
         <div className={reverse ? 'lg:order-last' : ''}>
-          <img
+          +          <div className="relative">
+            {framed && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-gold"
+              />
+            )}
+            <img
             src={image}
             alt={alt}
             width={width}
             height={height}
             loading="lazy"
             decoding="async"
-            className="h-auto w-full rounded-3xl shadow-lg"
-          />
+            className="relative h-auto w-full rounded-3xl shadow-lg"
+            />
+          </div>
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-teal-dark">{eyebrow}</p>

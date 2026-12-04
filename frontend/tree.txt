@@ -64,12 +64,19 @@ frontend
 │   │   │   ├── AboutPurpose.tsx
 │   │   │   ├── ApproachTeaser.tsx
 │   │   │   ├── AudienceGrid.tsx
+│   │   │   ├── ContactChannels.tsx
+│   │   │   ├── ContactTopics.tsx
 │   │   │   ├── CtaBand.tsx
 │   │   │   ├── Faq.tsx
 │   │   │   ├── Hero.tsx
 │   │   │   ├── HowItWorks.tsx
 │   │   │   ├── ImageFeature.tsx
-│   │   │   └── InclusionBand.tsx
+│   │   │   ├── InclusionBand.tsx
+│   │   │   ├── PartnerCircle.tsx
+│   │   │   ├── PartnerPledge.tsx
+│   │   │   ├── ServiceIndex.tsx
+│   │   │   ├── ServiceTrail.tsx
+│   │   │   └── ServicesHero.tsx
 │   │   └── ui
 │   │       ├── ButtonLink.tsx
 │   │       ├── CompassMark.tsx
@@ -80,6 +87,7 @@ frontend
 │   │       ├── Reveal.tsx
 │   │       ├── ScrollProgress.tsx
 │   │       ├── SectionHeading.tsx
+│   │       ├── ServiceGlyph.tsx
 │   │       ├── SlideDots.tsx
 │   │       └── Typewriter.tsx
 │   ├── content
@@ -102,6 +110,7 @@ frontend
 │   │   └── useSlideshow.ts
 │   ├── lib
 │   │   ├── contact.ts
+│   │   ├── hours.ts
 │   │   └── usePageMeta.ts
 │   ├── pages
 │   │   ├── About.tsx
@@ -118,6 +127,8 @@ frontend
 │   └── main.tsx
 ├── README.md
 ├── cloc.txt
+├── dira-restyle-handoff (1).md
+├── dira-restyle-handoff (2).md
 ├── eslint.config.js
 ├── index.html
 ├── package-lock.json
